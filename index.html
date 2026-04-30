@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    background: black;
+}
+
+/* Container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 10;
+    width: 320px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* Hide pages */
+#page2, #page3, #page4 {
+    display: none;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+.heart::before { top: -10px; }
+.heart::after { left: -10px; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity:0; }
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    animation: rise 8s linear infinite;
+}
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 50px;
+    background: white;
+    top: 50px;
+    left: 50%;
+}
+@keyframes rise {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+
+/* 🔥 Page 2 Background Photos */
+.bg-photo {
+    position: absolute;
+    width: 110px;
+    opacity: 0.35;
+    border-radius: 10px;
+    animation: floatPhoto 12s linear infinite;
+    z-index: 1;
+    display: none; /* hidden by default */
+}
+
+@keyframes floatPhoto {
+    0% {
+        transform: translateY(100vh) scale(0.9);
+    }
+    100% {
+        transform: translateY(-20vh) scale(1.1);
+    }
+}
+
+/* Love Letter */
+.letter {
+    font-size: 14px;
+    text-align: left;
+    color: #333;
+}
+
+/* No button fix */
+#page4 {
+    position: absolute;
+}
+#noBtn {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="container">
+    <h1 style="color:#ff4d6d;">Welcome to My Life ❤️</h1>
+    <button onclick="showPage2()">Click Here</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="container">
+    <h2 style="color:#ff4d6d;">🎉 Happy Birthday My Love 🎂</h2>
+    <p>Wishing you happiness, love and success always ❤️</p>
+    <p>You are my happiness, my smile, and my everything 💖
+       I’m so lucky to have you in my life 💕</p>
+
+    <br>
+    <button onclick="goBack1()">Back</button>
+    <button onclick="showPage3()">Next</button>
+</div>
+
+<!-- 🔥 MORE BACKGROUND PHOTOS -->
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 5.09.42 PM.jpeg" style="left:5%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 5.09.59 PM.jpeg" style="left:15%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 4.52.13 PM.jpeg" style="left:30%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 4.45.14 PM.jpeg" style="left:45%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 5.09.54 PM (1).jpeg" style="left:60%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 5.09.59 PM (1).jpeg" style="left:70%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\snap pic.jpg" style="left:80%;"><br><br><br>
+<img class="bg-photo" src="C:\Users\gutte\OneDrive\Documents\MY\pic\WhatsApp Image 2026-04-23 at 5.09.58 PM (2).jpeg" style="left:90%;"><br><br><br>
+
+<!-- PAGE 3 -->
+<div id="page3" class="container">
+    <h2 style="color:#ff4d6d;">💌 A Special Message</h2>
+    <div class="letter">
+      <p>  My Love ❤️,<br><br>
+
+From the moment you came into my life, everything started to feel brighter and more meaningful.
+You are the reason behind my smile, my happiness, and the peace I feel in my heart 💖<br><br>
+
+Sometimes I wonder how I got so lucky to have someone like you.
+Your presence makes even the simplest moments feel special, and your love gives me strength every single day 💕<br><br>
+
+I may not always express it perfectly, but please know this —
+you mean everything to me.<br><br>
+
+I promise to stand by your side, support you, care for you, and love you more with each passing day 💞<br>
+
+No matter what happens, my heart will always choose you ❤️<br><br>
+
+Forever yours 💖</p>
+    </div>
+
+    <br>
+    <button onclick="goBack2()">Back</button>
+    <button onclick="showPage4()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="container">
+    <h2 style="color:#ff4d6d;">💍 Would you be mine forever?</h2>
+    
+    <button onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+
+    <br><br>
+    <button onclick="goBack3()"> Back</button>
+</div>
+
+<script>
+/* Background Photos Control */
+const photos = document.querySelectorAll(".bg-photo");
+
+function showPhotos() {
+    photos.forEach(p => p.style.display = "block");
+}
+function hidePhotos() {
+    photos.forEach(p => p.style.display = "none");
+}
+
+/* Navigation */
+function showPage2() {
+    page1.style.display = "none";
+    page2.style.display = "block";
+    startBalloons();
+    showPhotos();  // ✅ only page 2
+}
+function showPage3() {
+    page2.style.display = "none";
+    page3.style.display = "block";
+    stopBalloons();
+    hidePhotos();
+}
+function showPage4() {
+    page3.style.display = "none";
+    page4.style.display = "block";
+    hidePhotos();
+}
+function goBack1() {
+    page2.style.display = "none";
+    page1.style.display = "block";
+    stopBalloons();
+    hidePhotos();
+}
+function goBack2() {
+    page3.style.display = "none";
+    page2.style.display = "block";
+    startBalloons();
+    showPhotos();
+}
+function goBack3() {
+    page4.style.display = "none";
+    page3.style.display = "block";
+    hidePhotos();
+}
+
+/* Yes Button */
+function yesClicked() {
+    alert("Yayyyy ❤️ I love you forever 💕");
+}
+
+/* No Button movement */
+const noBtn = document.getElementById("noBtn");
+const page4 = document.getElementById("page4");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+    const rect = page4.getBoundingClientRect();
+    const x = Math.random() * (rect.width - 100);
+    const y = Math.random() * (rect.height - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* Balloons */
+let balloonInterval;
+function startBalloons() {
+    balloonInterval = setInterval(createBalloon, 800);
+}
+function stopBalloons() {
+    clearInterval(balloonInterval);
+    document.querySelectorAll(".balloon").forEach(b => b.remove());
+}
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 8000);
+}
+</script>
+
+</body>
+</html>
